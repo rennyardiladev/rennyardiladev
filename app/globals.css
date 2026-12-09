@@ -234,3 +234,29 @@ footer{border-top:1px solid var(--line);padding:26px 0;background:var(--paper)}
   .info h2{font-size:21px}
 }
 
+
+/* desarrollo y servicios */
+.dev{background:var(--ink);color:#fff}
+.dev .sub{color:var(--muted-dark)}
+.dev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dev-card{background:var(--ink-soft);border:1px solid var(--line-dark);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.dev-shot{aspect-ratio:16/10;background:#fff;overflow:hidden}
+.dev-shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.dev-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.dev-body h3{font-size:18px;font-weight:600}
+.dev-body p{margin:0;font-size:14px;color:rgba(255,255,255,.66);line-height:1.55}
+.dev-body .dev-extra{font-size:13px;color:rgba(255,255,255,.5)}
+.dev-body .chips{display:flex;flex-wrap:wrap;gap:6px}
+.dev .dev-body .chips span{background:transparent;font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line-dark);color:rgba(255,255,255,.8)}
+.dev-link{margin-top:auto;font-size:13.5px;font-weight:600;color:#FF6FAE}
+.servicios{background:var(--paper)}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.serv{padding:26px 26px 0 0;display:flex;flex-direction:column;gap:10px}
+.serv .n{font-family:var(--font-sora);font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.serv h3{font-size:19px;font-weight:600}
+.serv p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6;max-width:300px}
+.serv .dev-link{margin-top:4px;color:var(--accent)}
+@media (max-width:900px){
+  .dev-grid,.serv-grid{grid-template-columns:1fr}
+  .serv{padding:22px 0;border-bottom:1px solid var(--line)}
+}

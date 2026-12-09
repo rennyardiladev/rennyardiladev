@@ -1,5 +1,7 @@
 import Galeria from './components/Galeria';
 import Contacto from './components/Contacto';
+import Desarrollo from './components/Desarrollo';
+import Servicios from './components/Servicios';
 import { PROYECTOS } from './lib/projects';
 
 const WHATSAPP = 'https://wa.me/573161744421';
@@ -45,7 +47,9 @@ export default function Home() {
           </a>
           <nav className="nav-links" aria-label="Principal">
             <a href="#proceso">Proceso</a>
-            <a href="#proyectos">Proyectos</a>
+            <a href="#proyectos">Diseño</a>
+            <a href="#desarrollo">Desarrollo</a>
+            <a href="#servicios">Servicios</a>
             <a href="#sobre-mi">Sobre mí</a>
             <a href="#contacto">Contacto</a>
           </nav>
@@ -68,7 +72,7 @@ export default function Home() {
               <span className="pulse"></span> Disponible para proyectos · Diciembre 2026
             </div>
             <h1>
-              Diseño el producto y construyo <span className="hl">la tienda que lo vende</span>
+              <span className="hl">Diseño</span> el producto y <span className="hl">programo</span> la tienda que lo vende
             </h1>
             <p className="lead">
               Diseñador gráfico y desarrollador web. Dibujo el personaje, preparo la ficha técnica y el
@@ -79,8 +83,11 @@ export default function Home() {
               <a className="btn btn-accent" href="#proyectos">
                 Ver proyectos <span className="arrow">↗</span>
               </a>
-              <a className="btn btn-ghost" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                Escríbeme por WhatsApp
+              <a className="btn btn-ghost" href="#desarrollo">
+                Ver desarrollo
+              </a>
+              <a className="btn btn-ghost" href={GITHUB} target="_blank" rel="noopener noreferrer">
+                GitHub ↗
               </a>
             </div>
             <div className="stats">
@@ -148,6 +155,10 @@ export default function Home() {
       </section>
 
       <Galeria proyectos={PROYECTOS} />
+
+      <Desarrollo github={GITHUB} />
+
+      <Servicios whatsapp={WHATSAPP} github={GITHUB} />
 
       <section className="sec about" id="sobre-mi">
         <div className="wrap">
