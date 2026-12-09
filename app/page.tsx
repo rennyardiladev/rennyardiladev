@@ -34,8 +34,14 @@ export default function Home() {
     <>
       <header className="nav">
         <div className="wrap nav-in">
-          <a className="brand" href="#inicio">
-            <span className="mark">RA</span>Renny Ardila
+          <a className="brand" href="#inicio" aria-label="Renny Ardila · dev">
+            <img
+              className="brand-logo"
+              src="/brand-lockup.svg"
+              alt="Renny Ardila · dev"
+              width={217}
+              height={32}
+            />
           </a>
           <nav className="nav-links" aria-label="Principal">
             <a href="#proceso">Proceso</a>

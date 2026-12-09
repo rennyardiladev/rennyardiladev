@@ -29,7 +29,7 @@ h1,h2,h3{font-family:var(--font-sora),sans-serif;margin:0;letter-spacing:-.03em;
 .nav{position:sticky;top:0;z-index:20;background:rgba(11,12,14,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-dark)}
 .nav-in{display:flex;align-items:center;gap:36px;height:70px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--font-sora);font-weight:700;font-size:17px;letter-spacing:-.02em}
-.brand .mark{width:26px;height:26px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;letter-spacing:0}
+.brand .brand-logo{display:block;height:32px;width:auto}
 .nav-links{display:flex;gap:28px;margin-left:auto}
 .nav-links a{font-size:14px;color:rgba(255,255,255,.72);font-weight:500}
 .nav-links a.on,.nav-links a:hover{color:#fff}
@@ -201,6 +201,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;background:var(--paper)}
   .nav-links{display:none}
   .nav-in{gap:0;height:62px}
   .brand{font-size:15px}
+  .brand .brand-logo{height:26px}
   .hero-in{grid-template-columns:1fr;gap:36px;padding:40px 20px 52px}
   .hero h1{font-size:36px;margin-top:18px}
   .lead{font-size:15px}
