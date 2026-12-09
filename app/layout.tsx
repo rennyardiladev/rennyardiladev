@@ -1,17 +1,17 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter, Sora } from 'next/font/google';
+import localFont from 'next/font/local';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const inter = localFont({
+  src: './fonts/Inter.woff2',
+  weight: '100 900',
   variable: '--font-inter',
   display: 'swap',
 });
 
-const sora = Sora({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
+const sora = localFont({
+  src: './fonts/Sora.woff2',
+  weight: '100 900',
   variable: '--font-sora',
   display: 'swap',
 });
