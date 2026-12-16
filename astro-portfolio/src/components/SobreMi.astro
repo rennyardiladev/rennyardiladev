@@ -1,0 +1,34 @@
+---
+import { CIUDAD, SKILLS } from '../data/site';
+---
+<section class="sec about" id="sobre-mi">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="eyebrow">Sobre mí</span>
+        <h2 style="margin-top:12px">Diseño, desarrollo y marketing en una sola persona</h2>
+        <p class="loc"><b>{CIUDAD}</b> · Trabajo remoto con clientes en Colombia y Estados Unidos</p>
+      </div>
+      <div>
+        <p>
+          Llevo más de 10 años haciendo crecer marcas en redes sociales y construyendo sitios web.
+          Trabajé en una fábrica de peluches, donde llevé ideas visuales hasta productos reales.
+        </p>
+        <p>
+          Hoy conecto ese producto con su tienda en línea y sus campañas: un solo responsable del dibujo,
+          la ficha técnica, la web y la pauta.
+        </p>
+      </div>
+    </div>
+    <div class="skills">
+      {SKILLS.map((s) => (
+        <div class="skill">
+          <div class="ic" aria-hidden="true">{s.ic}</div>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+          <div class="chips">{s.chips.map((c) => <span>{c}</span>)}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

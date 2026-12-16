@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Proceso from '../components/Proceso.astro';
+import Galeria from '../components/Galeria.astro';
+import Desarrollo from '../components/Desarrollo.astro';
+import Servicios from '../components/Servicios.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Renny Ardila · Diseño de producto, desarrollo web y marketing';
+const description =
+  'Diseñador gráfico y desarrollador web. Del boceto del personaje a la tienda en línea: ilustración, fichas técnicas, empaque, desarrollo con Next.js y campañas en Meta, Google y TikTok.';
+---
+<Base title={title} description={description}>
+  <Nav />
+  <main id="contenido">
+    <Hero />
+    <Proceso />
+    <Galeria />
+    <Desarrollo />
+    <Servicios />
+    <SobreMi />
+    <Contacto />
+  </main>
+  <Footer />
+</Base>

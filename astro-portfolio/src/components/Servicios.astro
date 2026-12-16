@@ -1,0 +1,31 @@
+---
+import { SERVICIOS, WHATSAPP } from '../data/site';
+---
+<section class="sec servicios" id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Servicios</span>
+        <h2>Lo que construyo para tu negocio</h2>
+      </div>
+      <p class="sub">Diseño y programación en una sola persona: del producto a la venta en línea.</p>
+    </div>
+    <div class="serv-grid">
+      {SERVICIOS.map((s, i) => (
+        <div class="serv">
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+          {s.notaHref && (
+            <a class="dev-link" href={s.notaHref} target="_blank" rel="noopener noreferrer">
+              {s.nota} <span class="arrow">↗</span>
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+    <a class="btn btn-accent serv-cta" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+      Cuéntame qué necesitas por WhatsApp <span class="arrow">↗</span>
+    </a>
+  </div>
+</section>

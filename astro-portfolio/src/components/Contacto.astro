@@ -1,0 +1,64 @@
+---
+import { CIUDAD, EMAIL, GITHUB, WHATSAPP } from '../data/site';
+---
+<section class="sec contacto" id="contacto">
+  <div class="wrap grid2">
+    <div>
+      <span class="eyebrow">Contacto</span>
+      <h2 style="margin-top:12px">Trabajemos juntos</h2>
+      <p class="sub2">Cuéntame qué necesitas. Respondo en un día hábil.</p>
+      <div class="rows">
+        <a class="row" href={`mailto:${EMAIL}`}>
+          <span class="k">Correo</span>
+          <span class="v">{EMAIL} <span class="arrow">↗</span></span>
+        </a>
+        <a class="row" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+          <span class="k">WhatsApp</span>
+          <span class="v">Respuesta directa <span class="arrow">↗</span></span>
+        </a>
+        <a class="row" href={GITHUB} target="_blank" rel="noopener noreferrer">
+          <span class="k">GitHub</span>
+          <span class="v">Código de los sitios <span class="arrow">↗</span></span>
+        </a>
+      </div>
+      <a class="btn btn-ghost dark cv" href="/cvRennyArdila.pdf" download>Descargar CV (PDF)</a>
+    </div>
+
+    <form class="form" action={`mailto:${EMAIL}`} method="post" enctype="text/plain" data-wa={WHATSAPP}>
+      <h3>Escríbeme</h3>
+      <p class="hint2">Cuéntame el proyecto: producto, tienda o campaña.</p>
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" placeholder="tucorreo@ejemplo.com" required autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Qué necesitas y para cuándo" rows="4" required></textarea>
+      </div>
+      <button class="btn btn-accent" type="submit">Enviar mensaje <span class="arrow">↗</span></button>
+      <p class="alt" data-estado>O directo por WhatsApp, sin formularios</p>
+    </form>
+  </div>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form.form');
+  if (form) {
+    form.addEventListener('submit', (ev) => {
+      const d = new FormData(form);
+      const nombre = String(d.get('nombre') ?? '').trim();
+      const correo = String(d.get('correo') ?? '').trim();
+      const mensaje = String(d.get('mensaje') ?? '').trim();
+      const wa = form.dataset.wa;
+      if (!wa) return;
+      ev.preventDefault();
+      const texto = `Hola Renny, soy ${nombre} (${correo}). ${mensaje}`;
+      const estado = form.querySelector('[data-estado]');
+      if (estado) estado.textContent = 'Abriendo WhatsApp…';
+      window.open(`${wa}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    });
+  }
+</script>

@@ -1,0 +1,23 @@
+---
+import { NAV, WHATSAPP } from '../data/site';
+---
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio" aria-label="Renny Ardila dev, ir al inicio">
+      <img src="/brand-lockup.svg" alt="Renny Ardila · dev" width="217" height="32" />
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      {NAV.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <a class="btn btn-accent btn-sm" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+      WhatsApp <span class="arrow">↗</span>
+    </a>
+    <details class="menu">
+      <summary aria-label="Abrir menú"><span></span></summary>
+      <div class="menu-panel">
+        {NAV.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      </div>
+    </details>
+  </div>
+</header>

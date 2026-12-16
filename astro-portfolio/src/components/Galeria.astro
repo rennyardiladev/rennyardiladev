@@ -1,0 +1,129 @@
+---
+import { FILTROS, PROYECTOS, cuenta, portada } from '../data/projects';
+const idx = (id: string) => PROYECTOS.findIndex((p) => p.id === id);
+const prev = (i: number) => PROYECTOS[(i - 1 + PROYECTOS.length) % PROYECTOS.length];
+const next = (i: number) => PROYECTOS[(i + 1) % PROYECTOS.length];
+---
+<section class="sec proy" id="proyectos">
+  <div class="wrap">
+    <input type="radio" name="filtro" id="f-todos" checked />
+    <input type="radio" name="filtro" id="f-diseno" />
+    <input type="radio" name="filtro" id="f-web" />
+    <input type="radio" name="filtro" id="f-video" />
+
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Galería</span>
+        <h2>Todos los proyectos</h2>
+        <p class="sub">
+          Abre cualquiera para ver el detalle: imágenes en grande, el vector junto al producto y los videos.
+        </p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar proyectos">
+        {FILTROS.map((f) => (
+          <label for={`f-${f.id}`}>{f.label} <i>{cuenta(f.id)}</i></label>
+        ))}
+      </div>
+    </div>
+
+    <div class="galeria">
+      {PROYECTOS.map((p) => {
+        const esWeb = p.f === 'web';
+        const esVideo = !!p.media[0].video;
+        return (
+          <a class={`tile f-${p.f}${esWeb ? ' web' : ''}`} href={`#p-${p.id}`}>
+            {esWeb && <span class="chrome"><b></b><b></b><b></b></span>}
+            <img class={esWeb ? 'shot' : ''} src={portada(p)} alt={p.title} loading="lazy" decoding="async" />
+            {esVideo ? <span class="badge">Video</span> : esWeb ? <span class="badge">Web ↗</span> : null}
+            <span class="ov">
+              <span class="cat">{p.cat}</span>
+              <span class="ttl">{p.title}</span>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+
+    <p class="gal-foot">
+      <span>{PROYECTOS.length} proyectos · toca cualquiera para abrir el detalle</span>
+      <span class="hint">Cierra con la ✕ o el fondo</span>
+    </p>
+  </div>
+
+  {PROYECTOS.map((p) => {
+    const i = idx(p.id);
+    const m = p.media[0];
+    return (
+      <div class="modal" id={`p-${p.id}`} role="dialog" aria-modal="true" aria-label={p.title}>
+        <a class="modal-bg" href="#proyectos" aria-label="Cerrar"></a>
+        <div class="modal-card">
+          <a class="close" href="#proyectos" aria-label="Cerrar">✕</a>
+          <div class="media">
+            <div class="media-stage">
+              {m.label && <span class="mtag">{m.label}</span>}
+              {m.video ? (
+                <video src={m.src} poster={m.poster} controls muted loop playsinline preload="none"></video>
+              ) : (
+                <img
+                  src={m.src}
+                  alt={p.title}
+                  class={[m.white ? 'onwhite' : '', m.site ? 'site' : ''].filter(Boolean).join(' ')}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+            </div>
+            {p.media.length > 1 && (
+              <div class="thumbs">
+                {p.media.map((x) => (
+                  <a href={`#p-${p.id}`} aria-label={x.label}>
+                    <img src={x.video ? x.poster! : x.src} alt={x.label} loading="lazy" decoding="async" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+          <div class="info">
+            <span class="cat">{p.cat}</span>
+            <h2>{p.title}</h2>
+            <p class="desc">{p.desc}</p>
+
+            {p.role && (
+              <div class="block">
+                <div class="k">Mi rol</div>
+                <div class="chips">{p.role.map((r) => <span>{r}</span>)}</div>
+              </div>
+            )}
+            {p.reto && (
+              <div class="block">
+                <div class="k">El reto</div>
+                <p>{p.reto}</p>
+              </div>
+            )}
+            {p.sol && (
+              <div class="block">
+                <div class="k">La solución</div>
+                <p>{p.sol}</p>
+              </div>
+            )}
+            {p.link && (
+              <div class="cta">
+                <a class="btn btn-accent" href={p.link} target="_blank" rel="noopener noreferrer">
+                  Ver sitio en vivo <span class="arrow">↗</span>
+                </a>
+                <span class="site">{m.site}</span>
+              </div>
+            )}
+            <div class="mfoot">
+              <span>{String(i + 1).padStart(2, '0')} / {String(PROYECTOS.length).padStart(2, '0')}</span>
+              <span class="nav2">
+                <a href={`#p-${prev(i).id}`}>← Anterior</a>
+                <a href={`#p-${next(i).id}`}>Siguiente →</a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  })}
+</section>

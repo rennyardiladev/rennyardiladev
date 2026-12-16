@@ -1,0 +1,34 @@
+---
+import { MARCAS, PASOS } from '../data/site';
+---
+<div class="marcas">
+  <div class="wrap marcas-in">
+    <span class="label">Marcas y tiendas</span>
+    <ul>{MARCAS.map((m) => <li>{m}</li>)}</ul>
+  </div>
+</div>
+
+<section class="sec" id="proceso">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Proceso</span>
+        <h2>Del boceto al producto<br />vendido en línea</h2>
+      </div>
+      <p class="sub">
+        Cuatro etapas conectadas, aprendidas dentro de una fábrica, para que lo que se diseña sea lo que
+        se produce.
+      </p>
+    </div>
+    <div class="pasos">
+      {PASOS.map((p) => (
+        <div class="paso">
+          <span class="dot"></span>
+          <span class="n">{p.n}</span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

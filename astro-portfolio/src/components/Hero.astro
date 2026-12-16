@@ -1,0 +1,38 @@
+---
+import { GITHUB, STATS } from '../data/site';
+---
+<section class="hero" id="inicio">
+  <div class="wrap hero-in">
+    <div>
+      <p class="chip"><span class="pulse"></span> Disponible para proyectos · Diciembre 2026</p>
+      <h1><span class="hl">Diseño</span> el producto y <span class="hl">programo</span> la tienda que lo vende</h1>
+      <p class="lead">
+        Diseñador gráfico y desarrollador web. Dibujo el personaje, preparo la ficha técnica y el
+        empaque, y construyo con Next.js y React el sitio que lo vende, con campañas en Meta, Google y
+        TikTok.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="#proyectos">Ver proyectos <span class="arrow">↗</span></a>
+        <a class="btn btn-ghost" href="#desarrollo">Ver desarrollo</a>
+        <a class="btn btn-ghost" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+      <div class="stats">
+        {STATS.map((s) => (
+          <div class="stat"><b>{s.b}</b><span>{s.s}</span></div>
+        ))}
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="shot">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="/lato.webp" alt="Tienda Latorre: landing con app interactiva para ver prendas" width="1400" height="688" fetchpriority="high" decoding="async" />
+        <span class="tagpill">Sitio en vivo</span>
+      </div>
+      <div class="shot" style="width:78%;margin-left:auto">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="/burguer.webp" alt="Burguer Club: aplicación web de comandas" width="1400" height="688" loading="lazy" decoding="async" />
+        <span class="tagpill">Panel</span>
+      </div>
+    </div>
+  </div>
+</section>
