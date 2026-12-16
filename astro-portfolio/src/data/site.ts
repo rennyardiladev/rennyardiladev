@@ -1,7 +1,7 @@
 export const WHATSAPP = 'https://wa.me/573161744421';
 export const EMAIL = 'rennyardiladev@gmail.com';
 export const GITHUB = 'https://github.com/rennyardiladev';
-export const CIUDAD = 'Cúcuta, Colombia';
+export const CIUDAD = 'Bucaramanga, Colombia';
 
 export const NAV = [
   { href: '#proceso', label: 'Proceso' },
